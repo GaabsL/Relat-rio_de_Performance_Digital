@@ -1,6 +1,6 @@
 {
-  "name": "",
-  "description": "",
+  "name": "Relatório de Performance Digital - Assaí Atacadista",
+  "description": "Dashboard executivo com métricas consolidadas de redes sociais (Facebook e Instagram) de Abril a Agosto de 2026.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

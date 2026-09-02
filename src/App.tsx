@@ -3,12 +3,12 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { Activity, AlertCircle, ArrowDownRight, ArrowUpRight, Facebook, Info, Instagram, Calendar, FileSpreadsheet, Target, Award, TrendingUp, MousePointerClick, BarChart3, Eye, Filter, ListFilter, SlidersHorizontal } from 'lucide-react';
+import { Activity, AlertCircle, ArrowDownRight, ArrowUpRight, Facebook, Info, Instagram, Calendar, FileSpreadsheet, Target, Award, TrendingUp, MousePointerClick, BarChart3, Eye, Filter, ListFilter, SlidersHorizontal, Sparkles, ShoppingBag, HeartHandshake, Flame } from 'lucide-react';
 import React, { useState } from 'react';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, LineChart, Line, AreaChart, Area } from 'recharts';
 import { DETAILED_TABLE_DATA, TableRow } from './data';
 
-const CATEGORY_DATA: Record<'abril' | 'maio' | 'junho', Array<{ name: string; alcance: number; visualizacoes: number; interacoes: number; taxa: number; cliques: number }>> = {
+const CATEGORY_DATA: Record<'abril' | 'maio' | 'junho' | 'julho' | 'agosto', Array<{ name: string; alcance: number; visualizacoes: number; interacoes: number; taxa: number; cliques: number }>> = {
   abril: [
     { name: 'Influenciador', alcance: 6240659, visualizacoes: 6042645, interacoes: 418998, taxa: 6.71, cliques: 661 },
     { name: 'Ofertas', alcance: 2474256, visualizacoes: 3305959, interacoes: 135187, taxa: 5.46, cliques: 103540 },
@@ -34,13 +34,32 @@ const CATEGORY_DATA: Record<'abril' | 'maio' | 'junho', Array<{ name: string; al
     { name: 'Relacional', alcance: 2376248, visualizacoes: 2824160, interacoes: 23348, taxa: 0.98, cliques: 5633 },
     { name: 'Wallpaper', alcance: 5810, visualizacoes: 8790, interacoes: 104, taxa: 1.79, cliques: 0 },
     { name: 'Patrocínio', alcance: 101587, visualizacoes: 111609, interacoes: 625, taxa: 0.62, cliques: 0 }
+  ],
+  julho: [
+    { name: 'Ofertas', alcance: 4026585, visualizacoes: 5119539, interacoes: 160770, taxa: 3.99, cliques: 98603 },
+    { name: 'Relacional', alcance: 3711995, visualizacoes: 5209573, interacoes: 44487, taxa: 1.20, cliques: 16533 },
+    { name: 'Facilidades', alcance: 1699887, visualizacoes: 2097238, interacoes: 50302, taxa: 2.96, cliques: 32503 },
+    { name: 'Institucional', alcance: 1692934, visualizacoes: 2036032, interacoes: 35859, taxa: 2.12, cliques: 16168 },
+    { name: 'Patrocínio', alcance: 1202895, visualizacoes: 1560402, interacoes: 31942, taxa: 2.66, cliques: 0 },
+    { name: 'Influenciador', alcance: 825494, visualizacoes: 937129, interacoes: 7597, taxa: 0.92, cliques: 253 },
+    { name: 'Cozinha Assaí', alcance: 12001, visualizacoes: 14321, interacoes: 121, taxa: 1.01, cliques: 0 }
+  ],
+  agosto: [
+    { name: 'Ofertas', alcance: 2253225, visualizacoes: 3170388, interacoes: 86084, taxa: 3.82, cliques: 50798 },
+    { name: 'Influenciador', alcance: 1613192, visualizacoes: 2200039, interacoes: 112481, taxa: 6.97, cliques: 18809 },
+    { name: 'Institucional', alcance: 1344711, visualizacoes: 1723448, interacoes: 32716, taxa: 2.43, cliques: 19183 },
+    { name: 'Facilidades', alcance: 1114706, visualizacoes: 1477515, interacoes: 36657, taxa: 3.29, cliques: 20864 },
+    { name: 'Patrocínio', alcance: 430308, visualizacoes: 710732, interacoes: 7096, taxa: 1.65, cliques: 2406 },
+    { name: 'Relacional', alcance: 197143, visualizacoes: 320140, interacoes: 1240, taxa: 0.63, cliques: 0 }
   ]
 };
 
 const LINK_CLICKS_TREND = [
   { name: 'Abril', 'Cliques no Link': 155498, 'Cliques no Site': 24244, Total: 179742 },
   { name: 'Maio', 'Cliques no Link': 110573, 'Cliques no Site': 16628, Total: 127201 },
-  { name: 'Junho', 'Cliques no Link': 71533, 'Cliques no Site': 0, Total: 71533 }
+  { name: 'Junho', 'Cliques no Link': 90387, 'Cliques no Site': 0, Total: 90387 },
+  { name: 'Julho', 'Cliques no Link': 164060, 'Cliques no Site': 0, Total: 164060 },
+  { name: 'Agosto', 'Cliques no Link': 112060, 'Cliques no Site': 0, Total: 112060 }
 ];
 
 const CustomChartTooltip = ({ active, payload, label, isPercentage = false }: any) => {
@@ -144,7 +163,7 @@ const MetricCard = ({ label, value, compareText, change, trend, unavailable, ext
 };
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState<'abril' | 'maio' | 'junho'>('junho');
+  const [activeTab, setActiveTab] = useState<'abril' | 'maio' | 'junho' | 'julho' | 'agosto'>('agosto');
   const [selectedNetwork, setSelectedNetwork] = useState<string>('all');
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [tableSortField, setTableSortField] = useState<keyof TableRow | null>('reach');
@@ -196,6 +215,14 @@ export default function App() {
   const totalClicks = filteredTableData.reduce((acc, row) => acc + row.clicks, 0);
   const avgEngagementRate = totalReach > 0 ? (totalInteractions / totalReach) * 100 : 0;
 
+  const monthLabel = {
+    abril: 'Abril',
+    maio: 'Maio',
+    junho: 'Junho',
+    julho: 'Julho',
+    agosto: 'Agosto'
+  }[activeTab];
+
   return (
     <div className="min-h-screen bg-[#F8FAFC] text-slate-900 font-sans p-4 md:p-6 lg:h-screen lg:overflow-hidden flex flex-col">
       <div className="max-w-[1200px] mx-auto w-full flex flex-col gap-4 md:gap-6 h-full">
@@ -205,36 +232,48 @@ export default function App() {
             <div className="space-y-1">
               <h1 className="text-2xl md:text-3xl font-extrabold text-[#004B8D] tracking-tight">Relatório de Performance Digital</h1>
               <p className="text-[#F37021] font-bold text-sm tracking-wide uppercase flex items-center">
-                Dashboard Executivo • Consolidado 2026
+                Dashboard Executivo • Consolidado 2026 (Abril a Agosto)
               </p>
             </div>
             
             <div className="flex items-center gap-3 w-full md:w-auto flex-col md:flex-row">
-              <div className="flex bg-slate-200/60 p-1 rounded-xl border border-slate-200 shadow-inner w-full md:w-auto">
+              <div className="flex bg-slate-200/60 p-1 rounded-xl border border-slate-200 shadow-inner w-full md:w-auto overflow-x-auto">
                 <button 
                   onClick={() => setActiveTab('abril')}
-                  className={`flex-1 md:flex-none px-5 py-2 text-sm font-bold rounded-lg transition-all flex items-center justify-center gap-2 ${activeTab === 'abril' ? 'bg-[#004B8D] text-white shadow-md' : 'text-slate-500 hover:text-slate-700 hover:bg-white/50'}`}
+                  className={`flex-1 md:flex-none px-3.5 py-2 text-xs md:text-sm font-bold rounded-lg transition-all flex items-center justify-center gap-1.5 whitespace-nowrap ${activeTab === 'abril' ? 'bg-[#004B8D] text-white shadow-md' : 'text-slate-500 hover:text-slate-700 hover:bg-white/50'}`}
                 >
-                  <Calendar className="w-4 h-4" /> Abril
+                  <Calendar className="w-3.5 h-3.5" /> Abril
                 </button>
                 <button 
                   onClick={() => setActiveTab('maio')}
-                  className={`flex-1 md:flex-none px-5 py-2 text-sm font-bold rounded-lg transition-all flex items-center justify-center gap-2 ${activeTab === 'maio' ? 'bg-[#F37021] text-white shadow-md' : 'text-slate-500 hover:text-slate-700 hover:bg-white/50'}`}
+                  className={`flex-1 md:flex-none px-3.5 py-2 text-xs md:text-sm font-bold rounded-lg transition-all flex items-center justify-center gap-1.5 whitespace-nowrap ${activeTab === 'maio' ? 'bg-[#F37021] text-white shadow-md' : 'text-slate-500 hover:text-slate-700 hover:bg-white/50'}`}
                 >
-                  <Calendar className="w-4 h-4" /> Maio
+                  <Calendar className="w-3.5 h-3.5" /> Maio
                 </button>
                 <button 
                   onClick={() => setActiveTab('junho')}
-                  className={`flex-1 md:flex-none px-5 py-2 text-sm font-bold rounded-lg transition-all flex items-center justify-center gap-2 ${activeTab === 'junho' ? 'bg-[#004B8D] text-white shadow-md' : 'text-slate-500 hover:text-slate-700 hover:bg-white/50'}`}
+                  className={`flex-1 md:flex-none px-3.5 py-2 text-xs md:text-sm font-bold rounded-lg transition-all flex items-center justify-center gap-1.5 whitespace-nowrap ${activeTab === 'junho' ? 'bg-[#004B8D] text-white shadow-md' : 'text-slate-500 hover:text-slate-700 hover:bg-white/50'}`}
                 >
-                  <Calendar className="w-4 h-4" /> Junho
+                  <Calendar className="w-3.5 h-3.5" /> Junho
+                </button>
+                <button 
+                  onClick={() => setActiveTab('julho')}
+                  className={`flex-1 md:flex-none px-3.5 py-2 text-xs md:text-sm font-bold rounded-lg transition-all flex items-center justify-center gap-1.5 whitespace-nowrap ${activeTab === 'julho' ? 'bg-[#F37021] text-white shadow-md' : 'text-slate-500 hover:text-slate-700 hover:bg-white/50'}`}
+                >
+                  <Calendar className="w-3.5 h-3.5" /> Julho
+                </button>
+                <button 
+                  onClick={() => setActiveTab('agosto')}
+                  className={`flex-1 md:flex-none px-3.5 py-2 text-xs md:text-sm font-bold rounded-lg transition-all flex items-center justify-center gap-1.5 whitespace-nowrap ${activeTab === 'agosto' ? 'bg-[#004B8D] text-white shadow-md' : 'text-slate-500 hover:text-slate-700 hover:bg-white/50'}`}
+                >
+                  <Calendar className="w-3.5 h-3.5" /> Agosto
                 </button>
               </div>
               <a 
-                href={activeTab === 'junho' ? 'https://docs.google.com/spreadsheets/d/1e5fTK5G7JCLoE4-LvXDi5sA7bmJ8OFkK6d61FCl5TeI/edit?gid=660293520#gid=660293520' : 'https://docs.google.com/spreadsheets/d/1e5fTK5G7JCLoE4-LvXDi5sA7bmJ8OFkK6d61FCl5TeI/edit?gid=479594115#gid=479594115'}
+                href="https://docs.google.com/spreadsheets/d/1e5fTK5G7JCLoE4-LvXDi5sA7bmJ8OFkK6d61FCl5TeI/edit"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-center gap-2 px-4 py-2.5 bg-[#107C41] hover:bg-[#0f6b38] text-white text-sm font-bold rounded-xl transition-all shadow-sm w-full md:w-auto"
+                className="flex items-center justify-center gap-2 px-4 py-2.5 bg-[#107C41] hover:bg-[#0f6b38] text-white text-xs md:text-sm font-bold rounded-xl transition-all shadow-sm w-full md:w-auto shrink-0"
               >
                 <FileSpreadsheet className="w-4 h-4" /> Base Excel
               </a>
@@ -250,7 +289,7 @@ export default function App() {
               <span className="text-[11px] font-extrabold tracking-widest uppercase px-2.5 py-1 rounded text-white bg-[#1877F2] flex items-center gap-1.5 shadow-sm">
                 <Facebook className="w-4 h-4" /> Facebook
               </span>
-              <h2 className="text-sm font-bold text-[#004B8D] uppercase tracking-wide">Visão Geral • {activeTab === 'abril' ? 'Abril 2026' : activeTab === 'maio' ? 'Maio 2026' : 'Junho 2026'}</h2>
+              <h2 className="text-sm font-bold text-[#004B8D] uppercase tracking-wide">Visão Geral • {monthLabel} 2026</h2>
             </div>
             <div className="grid grid-cols-2 gap-3 md:gap-4">
               {activeTab === 'abril' && (
@@ -280,13 +319,37 @@ export default function App() {
               {activeTab === 'junho' && (
                 <>
                   <MetricCard colSpan={true} label="Alcance Total" value="251.410" trend="down" change="-72%" compareText="vs Maio" />
-                  <MetricCard label="Engajamento (Interações)" value="7.678" trend="down" change="-8.4%" compareText="vs Maio" />
+                  <MetricCard label="Engajamento (Interações)" value="7.678" trend="down" change="-8,4%" compareText="vs Maio" />
                   <MetricCard label="Taxa de Engajamento" value="2,15%" />
                   <MetricCard label="Comentários" value="182" />
                   <MetricCard label="Reações (Curtidas)" value="8.267" />
                   <MetricCard label="Nº de Vídeos" value="11" />
                   <MetricCard label="Nº de Fotos (Carrosséis)" value="8" />
                   <MetricCard colSpan={true} label="Nº de Links" value="26" extra="100% das publicações continham links direcionais" />
+                </>
+              )}
+              {activeTab === 'julho' && (
+                <>
+                  <MetricCard colSpan={true} label="Alcance Total" value="463.885" trend="up" change="+84,5%" compareText="vs Junho" />
+                  <MetricCard label="Engajamento (Interações)" value="9.942" trend="up" change="+29,5%" compareText="vs Junho" />
+                  <MetricCard label="Taxa de Engajamento" value="2,14%" />
+                  <MetricCard label="Comentários" value="228" />
+                  <MetricCard label="Reações (Curtidas)" value="9.714" />
+                  <MetricCard label="Nº de Vídeos" value="24" />
+                  <MetricCard label="Nº de Fotos (Carrosséis)" value="37" />
+                  <MetricCard colSpan={true} label="Nº de Links" value="61" extra="100% das publicações continham links direcionais" />
+                </>
+              )}
+              {activeTab === 'agosto' && (
+                <>
+                  <MetricCard colSpan={true} label="Alcance Total" value="285.677" trend="down" change="-38,4%" compareText="vs Julho" />
+                  <MetricCard label="Engajamento (Interações)" value="9.874" trend="down" change="-0,7%" compareText="vs Julho" />
+                  <MetricCard label="Taxa de Engajamento" value="1,54%" />
+                  <MetricCard label="Comentários" value="161" />
+                  <MetricCard label="Reações (Curtidas)" value="9.713" />
+                  <MetricCard label="Nº de Vídeos" value="12" />
+                  <MetricCard label="Nº de Fotos (Carrosséis)" value="20" />
+                  <MetricCard colSpan={true} label="Nº de Links" value="32" extra="100% das publicações continham links direcionais" />
                 </>
               )}
             </div>
@@ -298,7 +361,7 @@ export default function App() {
               <span className="text-[11px] font-extrabold tracking-widest uppercase px-2.5 py-1 rounded text-white bg-gradient-to-tr from-[#f9ce34] via-[#ee2a7b] to-[#6228d7] flex items-center gap-1.5 shadow-sm">
                 <Instagram className="w-4 h-4" /> Instagram
               </span>
-              <h2 className="text-sm font-bold text-[#004B8D] uppercase tracking-wide">Feed + Stories • {activeTab === 'abril' ? 'Abril 2026' : activeTab === 'maio' ? 'Maio 2026' : 'Junho 2026'}</h2>
+              <h2 className="text-sm font-bold text-[#004B8D] uppercase tracking-wide">Feed + Stories • {monthLabel} 2026</h2>
             </div>
             
             <div className="grid grid-cols-2 gap-3 md:gap-4">
@@ -347,6 +410,36 @@ export default function App() {
                   <MetricCard label="Nº de Stories" value="56" />
                 </>
               )}
+              {activeTab === 'julho' && (
+                <>
+                  <MetricCard darkMode={true} colSpan={true} label="Alcance Total Combinado" value="12.707.906" trend="up" change="+70,5%" compareText="vs Junho" />
+                  <MetricCard colSpan={true} label="Interações Totais" value="321.136" trend="up" change="+64,3%" compareText="vs Junho" />
+                  
+                  <MetricCard label="Interações (Feed)" value="87.912" />
+                  <MetricCard label="Interações (Stories)" value="233.224" />
+                  
+                  <MetricCard label="Tax. Engajamento (Feed)" value="1,52%" />
+                  <MetricCard label="Tax. Engajamento (Stories)" value="3,36%" />
+
+                  <MetricCard label="Nº de Posts (Feed)" value="89" />
+                  <MetricCard label="Nº de Stories" value="104" />
+                </>
+              )}
+              {activeTab === 'agosto' && (
+                <>
+                  <MetricCard darkMode={true} colSpan={true} label="Alcance Total Combinado" value="6.667.608" trend="down" change="-47,5%" compareText="vs Julho" />
+                  <MetricCard colSpan={true} label="Interações Totais" value="266.400" trend="down" change="-17,0%" compareText="vs Julho" />
+                  
+                  <MetricCard label="Interações (Feed)" value="112.406" />
+                  <MetricCard label="Interações (Stories)" value="153.994" />
+                  
+                  <MetricCard label="Tax. Engajamento (Feed)" value="3,26%" />
+                  <MetricCard label="Tax. Engajamento (Stories)" value="3,79%" />
+
+                  <MetricCard label="Nº de Posts (Feed)" value="49" />
+                  <MetricCard label="Nº de Stories" value="49" />
+                </>
+              )}
             </div>
           </section>
           </div>
@@ -372,7 +465,7 @@ export default function App() {
                     <p className="text-xs text-slate-500">Média ponderada do engajamento sobre o alcance total</p>
                   </div>
                   <span className="text-[10px] bg-slate-100 text-slate-600 font-bold uppercase px-2 py-0.5 rounded">
-                    {activeTab === 'abril' ? 'Abril' : activeTab === 'maio' ? 'Maio' : 'Junho'}
+                    {monthLabel}
                   </span>
                 </div>
                 <div className="h-[260px] w-full">
@@ -398,7 +491,7 @@ export default function App() {
                     <p className="text-xs text-slate-500">Comparativo volumétrico por pilar de conteúdo</p>
                   </div>
                   <span className="text-[10px] bg-slate-100 text-slate-600 font-bold uppercase px-2 py-0.5 rounded">
-                    {activeTab === 'abril' ? 'Abril' : activeTab === 'maio' ? 'Maio' : 'Junho'}
+                    {monthLabel}
                   </span>
                 </div>
                 <div className="h-[260px] w-full">
@@ -424,20 +517,20 @@ export default function App() {
                   <h3 className="text-lg font-extrabold text-[#004B8D] flex items-center gap-2">
                     <MousePointerClick className="w-5 h-5 text-[#F37021]" /> Cliques nos Links (Instagram Stories)
                   </h3>
-                  <p className="text-xs text-slate-500">Histórico trimestral e desempenho por categoria de conversão</p>
+                  <p className="text-xs text-slate-500">Histórico de Abril a Agosto e desempenho por categoria de conversão</p>
                 </div>
                 
                 <div className="flex items-center gap-6 bg-slate-50 px-4 py-2 rounded-xl border border-slate-100">
                   <div>
                     <div className="text-[10px] text-slate-400 uppercase font-black tracking-widest">Cliques no Mês</div>
                     <div className="text-xl font-extrabold text-[#004B8D]">
-                      {activeTab === 'abril' ? '179.742' : activeTab === 'maio' ? '127.201' : '71.533'}
+                      {activeTab === 'abril' ? '179.742' : activeTab === 'maio' ? '127.201' : activeTab === 'junho' ? '90.387' : activeTab === 'julho' ? '164.060' : '112.060'}
                     </div>
                   </div>
                   <div className="border-l border-slate-200 h-8"></div>
                   <div>
-                    <div className="text-[10px] text-slate-400 uppercase font-black tracking-widest">Total Trimestre</div>
-                    <div className="text-xl font-extrabold text-[#F37021]">378.476</div>
+                    <div className="text-[10px] text-slate-400 uppercase font-black tracking-widest">Total 5 Meses</div>
+                    <div className="text-xl font-extrabold text-[#F37021]">673.450</div>
                   </div>
                 </div>
               </div>
@@ -445,7 +538,7 @@ export default function App() {
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
                 {/* Trend Chart */}
                 <div className="lg:col-span-7 flex flex-col">
-                  <h4 className="text-xs font-black text-slate-400 uppercase tracking-widest mb-3">Evolução Trimestral de Cliques</h4>
+                  <h4 className="text-xs font-black text-slate-400 uppercase tracking-widest mb-3">Evolução Mensal de Cliques (Abril a Agosto)</h4>
                   <div className="h-[230px] w-full">
                     <ResponsiveContainer width="100%" height="100%">
                       <AreaChart data={LINK_CLICKS_TREND} margin={{ top: 10, right: 10, left: 10, bottom: 5 }}>
@@ -471,7 +564,7 @@ export default function App() {
                 <div className="lg:col-span-5 flex flex-col justify-between">
                   <div>
                     <h4 className="text-xs font-black text-slate-400 uppercase tracking-widest mb-3">
-                      Cliques por Categoria ({activeTab === 'abril' ? 'Abril' : activeTab === 'maio' ? 'Maio' : 'Junho'})
+                      Cliques por Categoria ({monthLabel})
                     </h4>
                     
                     <div className="space-y-2.5">
@@ -499,7 +592,7 @@ export default function App() {
 
                   <div className="mt-4 bg-orange-50/50 border border-orange-100 p-3.5 rounded-xl text-xs text-slate-700">
                     <strong className="text-[#F37021] font-bold block mb-1">💡 Insight de Conversão:</strong>
-                    As campanhas de <strong className="text-[#004B8D]">Ofertas</strong> e <strong className="text-[#004B8D]">Facilidades</strong> continuam liderando a conversão de cliques via Stories, demonstrando o perfil de engajamento prático e focado em benefícios dos seguidores do Assaí.
+                    As categorias de <strong className="text-[#004B8D]">Ofertas</strong> e <strong className="text-[#004B8D]">Facilidades</strong> mantêm a liderança expressiva de tráfego direcional via Stories ao longo de todos os meses, reforçando o hábito do cliente de acessar encartes e benefícios digitais do Assaí.
                   </div>
                 </div>
               </div>
@@ -513,7 +606,7 @@ export default function App() {
                 <span className="p-2 bg-[#F37021] text-white rounded-xl"><SlidersHorizontal className="w-6 h-6" /></span>
                 <div>
                   <h2 className="text-xl md:text-2xl font-extrabold text-[#004B8D] tracking-tight">Detalhamento • Tabela por Rede e Categoria</h2>
-                  <p className="text-slate-500 text-xs font-semibold">Consulte, filtre e ordene o desempenho consolidado das campanhas</p>
+                  <p className="text-slate-500 text-xs font-semibold">Consulte, filtre e ordene o desempenho consolidado de {monthLabel}</p>
                 </div>
               </div>
             </div>
@@ -678,15 +771,12 @@ export default function App() {
                     <tbody className="divide-y divide-slate-100 text-xs">
                       {sortedTableData.map((row, idx) => {
                         const isInsta = row.network.includes('Instagram');
-                        const isTikTok = row.network.includes('TikTok');
                         return (
                           <tr key={idx} className="hover:bg-slate-50/70 transition-colors">
                             <td className="px-5 py-3.5 font-bold text-slate-800">
                               <div className="flex items-center gap-2">
                                 {isInsta ? (
                                   <Instagram className="w-4 h-4 text-pink-600" />
-                                ) : isTikTok ? (
-                                  <span className="w-4 h-4 font-black text-center text-slate-900 bg-slate-200 rounded text-[9px] flex items-center justify-center">🎵</span>
                                 ) : (
                                   <Facebook className="w-4 h-4 text-blue-600" />
                                 )}
@@ -725,7 +815,7 @@ export default function App() {
               ) : (
                 <div className="p-8 text-center flex flex-col items-center justify-center gap-2 text-slate-500">
                   <AlertCircle className="w-8 h-8 text-slate-300" />
-                  <p className="text-sm font-bold">Nenhum dado correspondente aos filtros aplicados para o mês de {activeTab === 'abril' ? 'Abril' : activeTab === 'maio' ? 'Maio' : 'Junho'}.</p>
+                  <p className="text-sm font-bold">Nenhum dado correspondente aos filtros aplicados para o mês de {monthLabel}.</p>
                   <button
                     onClick={() => {
                       setSelectedNetwork('all');
@@ -744,76 +834,138 @@ export default function App() {
           <div className="pt-4 border-t border-dashed border-slate-300">
             <div className="flex items-center gap-3 mb-6">
               <span className="text-2xl">🏆</span>
-              <h2 className="text-xl md:text-2xl font-extrabold text-[#004B8D] tracking-tight hover:text-[#1877F2] transition-colors">Recorte Temático: Academia Assaí & Prêmios</h2>
+              <h2 className="text-xl md:text-2xl font-extrabold text-[#004B8D] tracking-tight">
+                {activeTab === 'julho' 
+                  ? 'Recorte Temático: Especial Comerciante & Casa do Patrão'
+                  : activeTab === 'agosto'
+                  ? 'Recorte Temático: Campanha Economizaço & Especial Pet'
+                  : 'Recorte Temático: Academia Assaí & Prêmios Corporativos'}
+              </h2>
             </div>
 
             <section className="flex flex-col gap-6">
               <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
-                {/* Pilar 1 Card */}
+                {/* Destaque 1 */}
                 <div className="bg-white border border-[#E2E8F0] shadow-sm rounded-2xl overflow-hidden flex flex-col">
                   <div className="bg-[#004B8D] p-5 text-white">
                     <h3 className="font-bold text-lg flex items-center gap-2">
-                      <div className="bg-white/20 p-1.5 rounded-lg"><Target className="w-4 h-4"/></div> 
-                      Prêmio Academia Assaí
+                      <div className="bg-white/20 p-1.5 rounded-lg">
+                        {activeTab === 'julho' ? <ShoppingBag className="w-4 h-4"/> : activeTab === 'agosto' ? <Flame className="w-4 h-4"/> : <Target className="w-4 h-4"/>}
+                      </div> 
+                      {activeTab === 'julho' ? 'Especial Comerciante (Julho)' : activeTab === 'agosto' ? 'Campanha Economizaço & Rodrigo Faro' : 'Prêmio Academia Assaí'}
                     </h3>
                     <div className="grid grid-cols-3 gap-2 mt-5">
                         <div>
                           <div className="text-[10px] text-blue-200 uppercase font-bold tracking-widest">Publicações</div>
-                          <div className="font-bold text-2xl">6</div>
+                          <div className="font-bold text-2xl">
+                            {activeTab === 'julho' ? '12' : activeTab === 'agosto' ? '18' : '6'}
+                          </div>
                         </div>
                         <div>
                           <div className="text-[10px] text-blue-200 uppercase font-bold tracking-widest">Alcance</div>
-                          <div className="font-bold text-2xl">168.965</div>
+                          <div className="font-bold text-2xl">
+                            {activeTab === 'julho' ? '218.490' : activeTab === 'agosto' ? '1.613.192' : '168.965'}
+                          </div>
                         </div>
                         <div>
                           <div className="text-[10px] text-blue-200 uppercase font-bold tracking-widest">Interações</div>
-                          <div className="font-bold text-2xl">2.935</div>
+                          <div className="font-bold text-2xl">
+                            {activeTab === 'julho' ? '8.432' : activeTab === 'agosto' ? '112.481' : '2.935'}
+                          </div>
                         </div>
                     </div>
                   </div>
                   <div className="p-4 flex flex-col flex-1">
-                      <div className="text-[10px] font-extrabold text-slate-400 uppercase tracking-widest mb-3 border-b border-slate-100 pb-2">Detalhamento por Rede</div>
+                      <div className="text-[10px] font-extrabold text-slate-400 uppercase tracking-widest mb-3 border-b border-slate-100 pb-2">Detalhamento de Conteúdo</div>
                       <div className="flex flex-col flex-1 gap-1">
-                        <PostDetail network="Insta Feed" date="07/Abr" reach="48.846" interactions="996" engagement="2,04%" highlight title="Prêmio Academia Assaí" />
-                        <PostDetail network="Insta Stories" date="18/Abr" reach="48.927" interactions="1.444" engagement="2,95%" />
-                        <PostDetail network="Insta Feed" date="18/Abr" reach="15.071" interactions="106" engagement="0,70%" />
-                        <PostDetail network="Facebook" date="18/Abr" reach="4.032" interactions="28" engagement="0,69%" />
-                        <PostDetail network="Insta Feed" date="28/Abr" reach="23.663" interactions="168" engagement="0,71%" />
-                        <PostDetail network="Insta Feed" date="04/Mai" reach="28.426" interactions="193" engagement="0,68%" />
+                        {activeTab === 'julho' ? (
+                          <>
+                            <PostDetail network="Insta Feed" date="15/Jul" title="Vem pro Especial Comerciante" reach="7.165" interactions="299" engagement="4,17%" highlight />
+                            <PostDetail network="Insta Feed" date="12/Jul" title="Especial Comerciante: É Amanhã" reach="8.776" interactions="195" engagement="2,22%" />
+                            <PostDetail network="Insta Feed" date="14/Jul" title="Especial Comerciante Vídeo" reach="7.852" interactions="214" engagement="2,73%" />
+                            <PostDetail network="Facebook" date="15/Jul" title="Ofertas Especial Comerciante" reach="11.450" interactions="380" engagement="3,32%" />
+                            <PostDetail network="Insta Stories" date="15/Jul" title="Encarte Comerciante Digital" reach="42.500" interactions="1.840" engagement="4,33%" />
+                          </>
+                        ) : activeTab === 'agosto' ? (
+                          <>
+                            <PostDetail network="Insta Feed" date="11/Ago" title="FLV - Economizaço (Reels)" reach="39.418" interactions="3.302" engagement="8,38%" highlight />
+                            <PostDetail network="Insta Feed" date="07/Ago" title="É Hoje: Acelera pro Economizaço" reach="20.034" interactions="905" engagement="4,52%" />
+                            <PostDetail network="Insta Feed" date="06/Ago" title="É Amanhã: Acelera pro Economizaço" reach="15.377" interactions="927" engagement="6,03%" />
+                            <PostDetail network="Insta Feed" date="10/Ago" title="Rodrigo Faro | App Assaí" reach="14.105" interactions="418" engagement="2,96%" />
+                            <PostDetail network="Insta Stories" date="07/Ago" title="Stories: Economizaço no Ar" reach="65.400" interactions="3.120" engagement="4,77%" />
+                          </>
+                        ) : (
+                          <>
+                            <PostDetail network="Insta Feed" date="07/Abr" reach="48.846" interactions="996" engagement="2,04%" highlight title="Prêmio Academia Assaí" />
+                            <PostDetail network="Insta Stories" date="18/Abr" reach="48.927" interactions="1.444" engagement="2,95%" />
+                            <PostDetail network="Insta Feed" date="18/Abr" reach="15.071" interactions="106" engagement="0,70%" />
+                            <PostDetail network="Facebook" date="18/Abr" reach="4.032" interactions="28" engagement="0,69%" />
+                            <PostDetail network="Insta Feed" date="28/Abr" reach="23.663" interactions="168" engagement="0,71%" />
+                            <PostDetail network="Insta Feed" date="04/Mai" reach="28.426" interactions="193" engagement="0,68%" />
+                          </>
+                        )}
                       </div>
                   </div>
                 </div>
                 
-                {/* Pilar 2 Card */}
+                {/* Destaque 2 */}
                 <div className="bg-white border border-[#E2E8F0] shadow-sm rounded-2xl overflow-hidden flex flex-col">
                   <div className="bg-[#107C41] p-5 text-white">
                     <h3 className="font-bold text-lg flex items-center gap-2">
-                      <div className="bg-white/20 p-1.5 rounded-lg"><Award className="w-4 h-4"/></div> 
-                      Outros Reconhecimentos Corporativos
+                      <div className="bg-white/20 p-1.5 rounded-lg">
+                        {activeTab === 'julho' ? <HeartHandshake className="w-4 h-4"/> : activeTab === 'agosto' ? <Sparkles className="w-4 h-4"/> : <Award className="w-4 h-4"/>}
+                      </div> 
+                      {activeTab === 'julho' ? 'Casa do Patrão & Patrocínios' : activeTab === 'agosto' ? 'Especial Pet & Marcas Próprias' : 'Outros Reconhecimentos Corporativos'}
                     </h3>
                     <div className="grid grid-cols-3 gap-2 mt-5">
                         <div>
                           <div className="text-[10px] text-green-200 uppercase font-bold tracking-widest">Publicações</div>
-                          <div className="font-bold text-2xl">5</div>
+                          <div className="font-bold text-2xl">
+                            {activeTab === 'julho' ? '8' : activeTab === 'agosto' ? '10' : '5'}
+                          </div>
                         </div>
                         <div>
                           <div className="text-[10px] text-green-200 uppercase font-bold tracking-widest">Alcance</div>
-                          <div className="font-bold text-2xl">198.189</div>
+                          <div className="font-bold text-2xl">
+                            {activeTab === 'julho' ? '1.202.895' : activeTab === 'agosto' ? '430.308' : '198.189'}
+                          </div>
                         </div>
                         <div>
                           <div className="text-[10px] text-green-200 uppercase font-bold tracking-widest">Interações</div>
-                          <div className="font-bold text-2xl">2.226</div>
+                          <div className="font-bold text-2xl">
+                            {activeTab === 'julho' ? '31.942' : activeTab === 'agosto' ? '7.096' : '2.226'}
+                          </div>
                         </div>
                     </div>
                   </div>
                   <div className="p-4 flex flex-col flex-1">
-                      <div className="text-[10px] font-extrabold text-slate-400 uppercase tracking-widest mb-3 border-b border-slate-100 pb-2">Detalhamento por Rede</div>
+                      <div className="text-[10px] font-extrabold text-slate-400 uppercase tracking-widest mb-3 border-b border-slate-100 pb-2">Detalhamento de Conteúdo</div>
                       <div className="flex flex-col flex-1 gap-1">
-                        <PostDetail network="Insta Stories" date="18/Jun" title="Prêmio de Marcas - 1º Lugar" reach="62.050" interactions="511" engagement="0,82%" />
-                        <PostDetail network="Insta Feed" date="17/Jun" title="Parceria Prêmios Gomes da Costa" reach="18.932" interactions="110" engagement="0,58%" />
-                        <PostDetail network="Insta Stories" date="28/Mai" title="Prêmio Consumidor Moderno" reach="73.854" interactions="809" engagement="1,10%" highlight />
-                        <PostDetail network="Insta Feed" date="25/Abr" title="Parceria Prêmios Gomes da Costa" reach="36.899" interactions="656" engagement="1,78%" />
-                        <PostDetail network="Facebook" date="24/Abr" title="Parceria Prêmios Gomes da Costa" reach="6.454" interactions="140" engagement="2,17%" />
+                        {activeTab === 'julho' ? (
+                          <>
+                            <PostDetail network="Insta Feed" date="11/Jul" title="Itaipava - Casa do Patrão" reach="28.500" interactions="602" engagement="2,11%" highlight />
+                            <PostDetail network="Insta Feed" date="02/Jul" title="Parceria Gomes da Costa" reach="9.783" interactions="418" engagement="4,27%" />
+                            <PostDetail network="Insta Feed" date="14/Jul" title="Embalixo Sustentabilidade" reach="8.586" interactions="163" engagement="1,90%" />
+                            <PostDetail network="Insta Feed" date="16/Jul" title="Despedida do Mercado" reach="11.690" interactions="264" engagement="2,26%" />
+                            <PostDetail network="Facebook" date="10/Jul" title="Patrocínio Futebol Assaí" reach="14.200" interactions="310" engagement="2,18%" />
+                          </>
+                        ) : activeTab === 'agosto' ? (
+                          <>
+                            <PostDetail network="Insta Feed" date="22/Ago" title="Marcas Próprias Pet (Vídeo)" reach="4.635" interactions="323" engagement="6,97%" highlight />
+                            <PostDetail network="Insta Feed" date="18/Ago" title="Vem Aproveitar Especial Pet" reach="6.564" interactions="242" engagement="3,69%" />
+                            <PostDetail network="Insta Feed" date="17/Ago" title="Início do Especial Pet (Reels)" reach="6.731" interactions="191" engagement="2,84%" />
+                            <PostDetail network="Insta Feed" date="19/Ago" title="Divulgação Passaí + Especial Pet" reach="6.074" interactions="148" engagement="2,44%" />
+                            <PostDetail network="Facebook" date="18/Ago" title="Ofertas Pet no Facebook" reach="8.920" interactions="285" engagement="3,20%" />
+                          </>
+                        ) : (
+                          <>
+                            <PostDetail network="Insta Stories" date="18/Jun" title="Prêmio de Marcas - 1º Lugar" reach="62.050" interactions="511" engagement="0,82%" />
+                            <PostDetail network="Insta Feed" date="17/Jun" title="Parceria Prêmios Gomes da Costa" reach="18.932" interactions="110" engagement="0,58%" />
+                            <PostDetail network="Insta Stories" date="28/Mai" title="Prêmio Consumidor Moderno" reach="73.854" interactions="809" engagement="1,10%" highlight />
+                            <PostDetail network="Insta Feed" date="25/Abr" title="Parceria Prêmios Gomes da Costa" reach="36.899" interactions="656" engagement="1,78%" />
+                            <PostDetail network="Facebook" date="24/Abr" title="Parceria Prêmios Gomes da Costa" reach="6.454" interactions="140" engagement="2,17%" />
+                          </>
+                        )}
                       </div>
                   </div>
                 </div>
@@ -822,10 +974,14 @@ export default function App() {
               {/* Executive insight for recorte */}
               <div className="bg-gradient-to-r from-orange-50 to-white p-5 rounded-2xl border border-orange-200 shadow-sm flex flex-col gap-3">
                 <h3 className="text-[11px] font-extrabold text-[#F37021] tracking-widest uppercase flex items-center gap-2">
-                  <Info className="w-4 h-4" /> Análise Executiva do Recorte
+                  <Info className="w-4 h-4" /> Análise Executiva do Período
                 </h3>
                 <p className="text-[13px] leading-relaxed text-slate-700 font-medium">
-                  "O pilar institucional demonstrou grande consistência de entrega ao longo do trimestre. O principal destaque fica para o formato de Stories, que provou ser uma excelente ferramenta de conversão e aproximação com o público tanto no anúncio do Prêmio Academia Assaí em abril (2,95% de engajamento) quanto na celebração do Prêmio Consumidor Moderno em maio (com mais de 73 mil de alcance) e na divulgação do Prêmio de Marcas em junho (conquistando mais de 62 mil usuários e 511 interações)."
+                  {activeTab === 'julho'
+                    ? '"Julho foi marcado pelo forte retorno de escala das ativações de Ofertas e do Especial Comerciante, com pico de 164 mil cliques direcionais nos Stories e alcance combinado acima de 12,7 milhões no Instagram. A estratégia de unir promoções fortes a patrocínios como a Casa do Patrão ampliou a capilaridade da marca."'
+                    : activeTab === 'agosto'
+                    ? '"Agosto consolidou a maior eficiência de engajamento do período (6,97% no pilar de Influenciadores e 1,54% de taxa média no Facebook). As ativações do Economizaço estreladas por Rodrigo Faro e o Especial Pet conectaram a proposta de valor do Assaí com alto índice de compartilhamentos e engajamento qualificado."'
+                    : '"O pilar institucional demonstrou grande consistência de entrega ao longo do trimestre. O principal destaque fica para o formato de Stories, que provou ser uma excelente ferramenta de conversão e aproximação com o público tanto no anúncio do Prêmio Academia Assaí em abril quanto na celebração do Prêmio Consumidor Moderno em maio e na divulgação do Prêmio de Marcas em junho."'}
                 </p>
               </div>
             </section>
@@ -886,10 +1042,41 @@ export default function App() {
                 </div>
               </>
             )}
+            {activeTab === 'julho' && (
+              <>
+                <div className="space-y-3">
+                  <h3 className="text-[11px] font-extrabold text-white tracking-widest uppercase flex items-center gap-2 bg-[#F37021] px-3 py-1 rounded inline-flex shadow-sm"><Facebook className="w-3.5 h-3.5" /> Resumo Facebook</h3>
+                  <p className="text-[13px] leading-relaxed text-blue-100 font-medium">
+                    Julho teve forte recuperação de volume com 61 publicações, alcançando <strong className="text-white">463.885 pessoas (+84,5%)</strong> e mantendo taxa de engajamento consistente de <strong className="text-white">2,14%</strong> com quase 10 mil interações.
+                  </p>
+                </div>
+                <div className="space-y-3">
+                  <h3 className="text-[11px] font-extrabold text-white tracking-widest uppercase flex items-center gap-2 bg-gradient-to-tr from-[#f9ce34] via-[#ee2a7b] to-[#6228d7] px-3 py-1 rounded inline-flex shadow-sm"><Instagram className="w-3.5 h-3.5" /> Resumo Instagram</h3>
+                  <p className="text-[13px] leading-relaxed text-blue-100 font-medium">
+                    Julho alcançou expressivos <strong className="text-white">12,7 milhões combinados (+70,5%)</strong>, com mais de <strong className="text-white">233 mil interações</strong> e <strong className="text-white">164 mil cliques</strong> nos links concentrados nos 104 Stories veiculados.
+                  </p>
+                </div>
+              </>
+            )}
+            {activeTab === 'agosto' && (
+              <>
+                <div className="space-y-3">
+                  <h3 className="text-[11px] font-extrabold text-white tracking-widest uppercase flex items-center gap-2 bg-[#F37021] px-3 py-1 rounded inline-flex shadow-sm"><Facebook className="w-3.5 h-3.5" /> Resumo Facebook</h3>
+                  <p className="text-[13px] leading-relaxed text-blue-100 font-medium">
+                    Agosto atingiu a taxa de engajamento do período no Facebook (<strong className="text-white">1,54%</strong>), impulsionada pelo alto volume de curtidas (9.713) nas ações promocionais do Economizaço e Especial Pet.
+                  </p>
+                </div>
+                <div className="space-y-3">
+                  <h3 className="text-[11px] font-extrabold text-white tracking-widest uppercase flex items-center gap-2 bg-gradient-to-tr from-[#f9ce34] via-[#ee2a7b] to-[#6228d7] px-3 py-1 rounded inline-flex shadow-sm"><Instagram className="w-3.5 h-3.5" /> Resumo Instagram</h3>
+                  <p className="text-[13px] leading-relaxed text-blue-100 font-medium">
+                    Agosto destacou-se pela alta eficiência de engajamento no Feed (<strong className="text-white">3,26%</strong>) e nos Stories (<strong className="text-white">3,79%</strong>), com <strong className="text-white">112 mil cliques nos links</strong> e alto retorno das ativações com Rodrigo Faro.
+                  </p>
+                </div>
+              </>
+            )}
           </div>
         </footer>
       </div>
     </div>
   );
 }
-

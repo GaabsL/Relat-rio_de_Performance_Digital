@@ -1,5 +1,5 @@
 export interface TableRow {
-  month: 'abril' | 'maio' | 'junho';
+  month: 'abril' | 'maio' | 'junho' | 'julho' | 'agosto';
   network: 'Facebook' | 'Instagram Feed' | 'Instagram Stories';
   category: string;
   posts: number;
@@ -18,9 +18,9 @@ export const DETAILED_TABLE_DATA: TableRow[] = [
     category: 'FACILIDADES',
     posts: 12,
     reach: 99352,
-    views: 99352,
+    views: 124434,
     interactions: 1088,
-    engagementRate: 1.10,
+    engagementRate: 1.1,
     clicks: 0
   },
   {
@@ -29,7 +29,7 @@ export const DETAILED_TABLE_DATA: TableRow[] = [
     category: 'RELACIONAL',
     posts: 8,
     reach: 67983,
-    views: 67983,
+    views: 87990,
     interactions: 993,
     engagementRate: 1.46,
     clicks: 0
@@ -40,7 +40,7 @@ export const DETAILED_TABLE_DATA: TableRow[] = [
     category: 'INSTITUCIONAL',
     posts: 6,
     reach: 68594,
-    views: 68594,
+    views: 89146,
     interactions: 860,
     engagementRate: 1.25,
     clicks: 0
@@ -51,7 +51,7 @@ export const DETAILED_TABLE_DATA: TableRow[] = [
     category: 'OFERTAS',
     posts: 15,
     reach: 187068,
-    views: 187068,
+    views: 262665,
     interactions: 2701,
     engagementRate: 1.44,
     clicks: 0
@@ -62,7 +62,7 @@ export const DETAILED_TABLE_DATA: TableRow[] = [
     category: 'FACILIDADES',
     posts: 15,
     reach: 618379,
-    views: 618379,
+    views: 901280,
     interactions: 3848,
     engagementRate: 0.62,
     clicks: 0
@@ -73,7 +73,7 @@ export const DETAILED_TABLE_DATA: TableRow[] = [
     category: 'INFLUENCIADOR',
     posts: 16,
     reach: 6110925,
-    views: 6042645,
+    views: 5893905,
     interactions: 416574,
     engagementRate: 6.82,
     clicks: 0
@@ -84,7 +84,7 @@ export const DETAILED_TABLE_DATA: TableRow[] = [
     category: 'RELACIONAL',
     posts: 29,
     reach: 1735814,
-    views: 1735814,
+    views: 2468207,
     interactions: 17067,
     engagementRate: 0.98,
     clicks: 0
@@ -95,7 +95,7 @@ export const DETAILED_TABLE_DATA: TableRow[] = [
     category: 'OFERTAS',
     posts: 18,
     reach: 967346,
-    views: 967346,
+    views: 1418492,
     interactions: 10223,
     engagementRate: 1.06,
     clicks: 0
@@ -106,7 +106,7 @@ export const DETAILED_TABLE_DATA: TableRow[] = [
     category: 'INSTITUCIONAL',
     posts: 9,
     reach: 385770,
-    views: 385770,
+    views: 483951,
     interactions: 3975,
     engagementRate: 1.03,
     clicks: 0
@@ -117,10 +117,10 @@ export const DETAILED_TABLE_DATA: TableRow[] = [
     category: 'FACILIDADES',
     posts: 12,
     reach: 1074398,
-    views: 1593237,
+    views: 1285254,
     interactions: 57596,
     engagementRate: 5.36,
-    clicks: 39486
+    clicks: 29913
   },
   {
     month: 'abril',
@@ -128,10 +128,10 @@ export const DETAILED_TABLE_DATA: TableRow[] = [
     category: 'OFERTAS',
     posts: 12,
     reach: 1319842,
-    views: 2151545,
+    views: 1624802,
     interactions: 122263,
     engagementRate: 9.26,
-    clicks: 103540
+    clicks: 96290
   },
   {
     month: 'abril',
@@ -139,10 +139,10 @@ export const DETAILED_TABLE_DATA: TableRow[] = [
     category: 'RELACIONAL',
     posts: 10,
     reach: 782769,
-    views: 1677093,
+    views: 924693,
     interactions: 41780,
     engagementRate: 5.34,
-    clicks: 30177
+    clicks: 23707
   },
   {
     month: 'abril',
@@ -150,10 +150,10 @@ export const DETAILED_TABLE_DATA: TableRow[] = [
     category: 'INFLUENCIADOR',
     posts: 1,
     reach: 129734,
-    views: 129734,
+    views: 148740,
     interactions: 2424,
     engagementRate: 1.87,
-    clicks: 661
+    clicks: 0
   },
   {
     month: 'abril',
@@ -161,12 +161,11 @@ export const DETAILED_TABLE_DATA: TableRow[] = [
     category: 'INSTITUCIONAL',
     posts: 1,
     reach: 59399,
-    views: 190117,
+    views: 71384,
     interactions: 6508,
     engagementRate: 10.96,
-    clicks: 5878
+    clicks: 5588
   },
-
   // --- MAIO ---
   {
     month: 'maio',
@@ -174,7 +173,7 @@ export const DETAILED_TABLE_DATA: TableRow[] = [
     category: 'INSTITUCIONAL',
     posts: 4,
     reach: 41415,
-    views: 41415,
+    views: 55347,
     interactions: 526,
     engagementRate: 1.27,
     clicks: 0
@@ -185,7 +184,7 @@ export const DETAILED_TABLE_DATA: TableRow[] = [
     category: 'OFERTAS',
     posts: 23,
     reach: 685707,
-    views: 685707,
+    views: 946482,
     interactions: 6337,
     engagementRate: 0.92,
     clicks: 0
@@ -196,7 +195,7 @@ export const DETAILED_TABLE_DATA: TableRow[] = [
     category: 'RELACIONAL',
     posts: 7,
     reach: 62181,
-    views: 62181,
+    views: 86503,
     interactions: 571,
     engagementRate: 0.92,
     clicks: 0
@@ -207,7 +206,7 @@ export const DETAILED_TABLE_DATA: TableRow[] = [
     category: 'FACILIDADES',
     posts: 12,
     reach: 82987,
-    views: 82987,
+    views: 125098,
     interactions: 758,
     engagementRate: 0.91,
     clicks: 0
@@ -240,7 +239,7 @@ export const DETAILED_TABLE_DATA: TableRow[] = [
     category: 'INSTITUCIONAL',
     posts: 6,
     reach: 427929,
-    views: 427929,
+    views: 669702,
     interactions: 4554,
     engagementRate: 1.06,
     clicks: 0
@@ -251,7 +250,7 @@ export const DETAILED_TABLE_DATA: TableRow[] = [
     category: 'RELACIONAL',
     posts: 38,
     reach: 2542650,
-    views: 2542650,
+    views: 3592597,
     interactions: 36914,
     engagementRate: 1.45,
     clicks: 0
@@ -262,7 +261,7 @@ export const DETAILED_TABLE_DATA: TableRow[] = [
     category: 'OFERTAS',
     posts: 18,
     reach: 1303956,
-    views: 1303956,
+    views: 1935955,
     interactions: 17228,
     engagementRate: 1.32,
     clicks: 0
@@ -273,7 +272,7 @@ export const DETAILED_TABLE_DATA: TableRow[] = [
     category: 'INFLUENCIADOR',
     posts: 4,
     reach: 2272459,
-    views: 2272459,
+    views: 2266932,
     interactions: 103156,
     engagementRate: 4.54,
     clicks: 0
@@ -284,7 +283,7 @@ export const DETAILED_TABLE_DATA: TableRow[] = [
     category: 'FACILIDADES',
     posts: 11,
     reach: 434863,
-    views: 434863,
+    views: 753818,
     interactions: 3860,
     engagementRate: 0.89,
     clicks: 0
@@ -295,10 +294,10 @@ export const DETAILED_TABLE_DATA: TableRow[] = [
     category: 'RELACIONAL',
     posts: 21,
     reach: 1258110,
-    views: 3106383,
+    views: 1411280,
     interactions: 26157,
     engagementRate: 2.08,
-    clicks: 14603
+    clicks: 8502
   },
   {
     month: 'maio',
@@ -306,10 +305,10 @@ export const DETAILED_TABLE_DATA: TableRow[] = [
     category: 'FACILIDADES',
     posts: 11,
     reach: 730310,
-    views: 1222075,
+    views: 850688,
     interactions: 37345,
     engagementRate: 5.11,
-    clicks: 28818
+    clicks: 22777
   },
   {
     month: 'maio',
@@ -317,10 +316,10 @@ export const DETAILED_TABLE_DATA: TableRow[] = [
     category: 'INSTITUCIONAL',
     posts: 5,
     reach: 316304,
-    views: 615830,
+    views: 359577,
     interactions: 8440,
     engagementRate: 2.67,
-    clicks: 5831
+    clicks: 4784
   },
   {
     month: 'maio',
@@ -339,10 +338,10 @@ export const DETAILED_TABLE_DATA: TableRow[] = [
     category: 'OFERTAS',
     posts: 9,
     reach: 608768,
-    views: 1673008,
+    views: 745909,
     interactions: 83161,
     engagementRate: 13.66,
-    clicks: 76791
+    clicks: 73982
   },
   {
     month: 'maio',
@@ -350,12 +349,11 @@ export const DETAILED_TABLE_DATA: TableRow[] = [
     category: 'INFLUENCIADOR',
     posts: 6,
     reach: 334416,
-    views: 352880,
+    views: 358407,
     interactions: 2549,
     engagementRate: 0.76,
-    clicks: 630
+    clicks: 0
   },
-
   // --- JUNHO ---
   {
     month: 'junho',
@@ -363,7 +361,7 @@ export const DETAILED_TABLE_DATA: TableRow[] = [
     category: 'FACILIDADES',
     posts: 6,
     reach: 30470,
-    views: 30470,
+    views: 43780,
     interactions: 412,
     engagementRate: 1.35,
     clicks: 0
@@ -374,7 +372,7 @@ export const DETAILED_TABLE_DATA: TableRow[] = [
     category: 'OFERTAS',
     posts: 9,
     reach: 139421,
-    views: 139421,
+    views: 192135,
     interactions: 5961,
     engagementRate: 4.28,
     clicks: 0
@@ -385,7 +383,7 @@ export const DETAILED_TABLE_DATA: TableRow[] = [
     category: 'RELACIONAL',
     posts: 3,
     reach: 23144,
-    views: 23144,
+    views: 32512,
     interactions: 382,
     engagementRate: 1.65,
     clicks: 0
@@ -396,7 +394,7 @@ export const DETAILED_TABLE_DATA: TableRow[] = [
     category: 'INSTITUCIONAL',
     posts: 3,
     reach: 38715,
-    views: 38715,
+    views: 54624,
     interactions: 630,
     engagementRate: 1.63,
     clicks: 0
@@ -407,7 +405,7 @@ export const DETAILED_TABLE_DATA: TableRow[] = [
     category: 'PROMOÇÃO',
     posts: 1,
     reach: 4391,
-    views: 4391,
+    views: 6438,
     interactions: 80,
     engagementRate: 1.82,
     clicks: 0
@@ -418,7 +416,7 @@ export const DETAILED_TABLE_DATA: TableRow[] = [
     category: 'INFLUENCIADOR',
     posts: 3,
     reach: 9459,
-    views: 9459,
+    views: 12034,
     interactions: 109,
     engagementRate: 1.15,
     clicks: 0
@@ -438,17 +436,17 @@ export const DETAILED_TABLE_DATA: TableRow[] = [
     month: 'junho',
     network: 'Instagram Feed',
     category: 'RELACIONAL',
-    posts: 17,
-    reach: 949826,
-    views: 949826,
-    interactions: 8952,
-    engagementRate: 0.94,
+    posts: 21,
+    reach: 1581192,
+    views: 1788221,
+    interactions: 14541,
+    engagementRate: 0.92,
     clicks: 0
   },
   {
     month: 'junho',
     network: 'Instagram Feed',
-    category: 'ENTRETENIMENTO',
+    category: 'ENTRETERIMENTO',
     posts: 4,
     reach: 221289,
     views: 386404,
@@ -462,7 +460,7 @@ export const DETAILED_TABLE_DATA: TableRow[] = [
     category: 'FACILIDADES',
     posts: 4,
     reach: 95007,
-    views: 95007,
+    views: 119126,
     interactions: 679,
     engagementRate: 0.71,
     clicks: 0
@@ -473,7 +471,7 @@ export const DETAILED_TABLE_DATA: TableRow[] = [
     category: 'INSTITUCIONAL',
     posts: 3,
     reach: 301224,
-    views: 301224,
+    views: 507531,
     interactions: 4086,
     engagementRate: 1.36,
     clicks: 0
@@ -484,7 +482,7 @@ export const DETAILED_TABLE_DATA: TableRow[] = [
     category: 'INFLUENCIADOR',
     posts: 8,
     reach: 377552,
-    views: 377552,
+    views: 415120,
     interactions: 4734,
     engagementRate: 1.25,
     clicks: 0
@@ -493,17 +491,17 @@ export const DETAILED_TABLE_DATA: TableRow[] = [
     month: 'junho',
     network: 'Instagram Feed',
     category: 'OFERTAS',
-    posts: 9,
-    reach: 444797,
-    views: 444797,
-    interactions: 4592,
-    engagementRate: 1.03,
+    posts: 12,
+    reach: 545677,
+    views: 759596,
+    interactions: 6905,
+    engagementRate: 1.27,
     clicks: 0
   },
   {
     month: 'junho',
     network: 'Instagram Feed',
-    category: 'PATROCINADOR',
+    category: 'PATROCÍNIO',
     posts: 1,
     reach: 67197,
     views: 67197,
@@ -517,8 +515,8 @@ export const DETAILED_TABLE_DATA: TableRow[] = [
     category: 'PROMOÇÃO',
     posts: 2,
     reach: 170972,
-    views: 207613,
-    interactions: 6948,
+    views: 205566,
+    interactions: 6868,
     engagementRate: 4.02,
     clicks: 1666
   },
@@ -526,12 +524,12 @@ export const DETAILED_TABLE_DATA: TableRow[] = [
     month: 'junho',
     network: 'Instagram Stories',
     category: 'OFERTAS',
-    posts: 6,
-    reach: 454764,
-    views: 1109585,
-    interactions: 40010,
-    engagementRate: 8.80,
-    clicks: 48494
+    posts: 20,
+    reach: 1416643,
+    views: 1728554,
+    interactions: 105454,
+    engagementRate: 7.44,
+    clicks: 66941
   },
   {
     month: 'junho',
@@ -539,7 +537,7 @@ export const DETAILED_TABLE_DATA: TableRow[] = [
     category: 'FACILIDADES',
     posts: 5,
     reach: 344329,
-    views: 455348,
+    views: 413257,
     interactions: 17087,
     engagementRate: 4.96,
     clicks: 7372
@@ -550,7 +548,7 @@ export const DETAILED_TABLE_DATA: TableRow[] = [
     category: 'INSTITUCIONAL',
     posts: 9,
     reach: 580218,
-    views: 913479,
+    views: 691263,
     interactions: 14633,
     engagementRate: 2.52,
     clicks: 8368
@@ -559,12 +557,12 @@ export const DETAILED_TABLE_DATA: TableRow[] = [
     month: 'junho',
     network: 'Instagram Stories',
     category: 'RELACIONAL',
-    posts: 23,
-    reach: 1403278,
-    views: 1851190,
-    interactions: 13827,
-    engagementRate: 0.99,
-    clicks: 5633
+    posts: 27,
+    reach: 1650799,
+    views: 1910842,
+    interactions: 16015,
+    engagementRate: 0.97,
+    clicks: 6040
   },
   {
     month: 'junho',
@@ -576,5 +574,359 @@ export const DETAILED_TABLE_DATA: TableRow[] = [
     interactions: 625,
     engagementRate: 0.62,
     clicks: 0
-  }
+  },
+  // --- JULHO ---
+  {
+    month: 'julho',
+    network: 'Facebook',
+    category: 'OFERTAS',
+    posts: 22,
+    reach: 189724,
+    views: 255087,
+    interactions: 4725,
+    engagementRate: 2.49,
+    clicks: 0
+  },
+  {
+    month: 'julho',
+    network: 'Facebook',
+    category: 'INSTITUCIONAL',
+    posts: 8,
+    reach: 59967,
+    views: 83294,
+    interactions: 1601,
+    engagementRate: 2.67,
+    clicks: 0
+  },
+  {
+    month: 'julho',
+    network: 'Facebook',
+    category: 'RELACIONAL',
+    posts: 15,
+    reach: 118485,
+    views: 157969,
+    interactions: 1852,
+    engagementRate: 1.56,
+    clicks: 0
+  },
+  {
+    month: 'julho',
+    network: 'Facebook',
+    category: 'FACILIDADES',
+    posts: 14,
+    reach: 83708,
+    views: 119706,
+    interactions: 1643,
+    engagementRate: 1.96,
+    clicks: 0
+  },
+  {
+    month: 'julho',
+    network: 'Facebook',
+    category: 'COZINHA ASSAÍ',
+    posts: 2,
+    reach: 12001,
+    views: 14321,
+    interactions: 121,
+    engagementRate: 1.01,
+    clicks: 0
+  },
+  {
+    month: 'julho',
+    network: 'Instagram Feed',
+    category: 'INSTITUCIONAL',
+    posts: 11,
+    reach: 575308,
+    views: 720180,
+    interactions: 7220,
+    engagementRate: 1.25,
+    clicks: 0
+  },
+  {
+    month: 'julho',
+    network: 'Instagram Feed',
+    category: 'RELACIONAL',
+    posts: 31,
+    reach: 2193666,
+    views: 3416485,
+    interactions: 15363,
+    engagementRate: 0.7,
+    clicks: 0
+  },
+  {
+    month: 'julho',
+    network: 'Instagram Feed',
+    category: 'OFERTAS',
+    posts: 22,
+    reach: 1120949,
+    views: 1612627,
+    interactions: 27562,
+    engagementRate: 2.46,
+    clicks: 0
+  },
+  {
+    month: 'julho',
+    network: 'Instagram Feed',
+    category: 'FACILIDADES',
+    posts: 14,
+    reach: 542909,
+    views: 722695,
+    interactions: 3514,
+    engagementRate: 0.65,
+    clicks: 0
+  },
+  {
+    month: 'julho',
+    network: 'Instagram Feed',
+    category: 'INFLUENCIADOR',
+    posts: 3,
+    reach: 227133,
+    views: 282696,
+    interactions: 4181,
+    engagementRate: 1.84,
+    clicks: 0
+  },
+  {
+    month: 'julho',
+    network: 'Instagram Feed',
+    category: 'PATROCÍNIO',
+    posts: 8,
+    reach: 1104879,
+    views: 1443442,
+    interactions: 30072,
+    engagementRate: 2.72,
+    clicks: 0
+  },
+  {
+    month: 'julho',
+    network: 'Instagram Stories',
+    category: 'OFERTAS',
+    posts: 39,
+    reach: 2715912,
+    views: 3251825,
+    interactions: 128483,
+    engagementRate: 4.73,
+    clicks: 98603
+  },
+  {
+    month: 'julho',
+    network: 'Instagram Stories',
+    category: 'FACILIDADES',
+    posts: 15,
+    reach: 1073270,
+    views: 1254837,
+    interactions: 45145,
+    engagementRate: 4.21,
+    clicks: 32503
+  },
+  {
+    month: 'julho',
+    network: 'Instagram Stories',
+    category: 'RELACIONAL',
+    posts: 23,
+    reach: 1399844,
+    views: 1635119,
+    interactions: 27272,
+    engagementRate: 1.95,
+    clicks: 16533
+  },
+  {
+    month: 'julho',
+    network: 'Instagram Stories',
+    category: 'INSTITUCIONAL',
+    posts: 14,
+    reach: 1057659,
+    views: 1232558,
+    interactions: 27038,
+    engagementRate: 2.56,
+    clicks: 16168
+  },
+  {
+    month: 'julho',
+    network: 'Instagram Stories',
+    category: 'INFLUENCIADOR',
+    posts: 12,
+    reach: 598361,
+    views: 654433,
+    interactions: 3416,
+    engagementRate: 0.57,
+    clicks: 253
+  },
+  {
+    month: 'julho',
+    network: 'Instagram Stories',
+    category: 'PATROCÍNIO',
+    posts: 1,
+    reach: 98016,
+    views: 116960,
+    interactions: 1870,
+    engagementRate: 1.91,
+    clicks: 0
+  },
+  // --- AGOSTO ---
+  {
+    month: 'agosto',
+    network: 'Facebook',
+    category: 'OFERTAS',
+    posts: 15,
+    reach: 162273,
+    views: 248671,
+    interactions: 7376,
+    engagementRate: 4.55,
+    clicks: 0
+  },
+  {
+    month: 'agosto',
+    network: 'Facebook',
+    category: 'INSTITUCIONAL',
+    posts: 7,
+    reach: 56630,
+    views: 76290,
+    interactions: 1243,
+    engagementRate: 2.19,
+    clicks: 0
+  },
+  {
+    month: 'agosto',
+    network: 'Facebook',
+    category: 'FACILIDADES',
+    posts: 9,
+    reach: 54779,
+    views: 81288,
+    interactions: 1066,
+    engagementRate: 1.95,
+    clicks: 0
+  },
+  {
+    month: 'agosto',
+    network: 'Facebook',
+    category: 'RELACIONAL',
+    posts: 1,
+    reach: 11995,
+    views: 18840,
+    interactions: 189,
+    engagementRate: 1.58,
+    clicks: 0
+  },
+  {
+    month: 'agosto',
+    network: 'Instagram Feed',
+    category: 'OFERTAS',
+    posts: 17,
+    reach: 956844,
+    views: 1555088,
+    interactions: 15152,
+    engagementRate: 1.58,
+    clicks: 0
+  },
+  {
+    month: 'agosto',
+    network: 'Instagram Feed',
+    category: 'INSTITUCIONAL',
+    posts: 7,
+    reach: 434433,
+    views: 641877,
+    interactions: 3411,
+    engagementRate: 0.79,
+    clicks: 0
+  },
+  {
+    month: 'agosto',
+    network: 'Instagram Feed',
+    category: 'FACILIDADES',
+    posts: 8,
+    reach: 295805,
+    views: 478458,
+    interactions: 2250,
+    engagementRate: 0.76,
+    clicks: 0
+  },
+  {
+    month: 'agosto',
+    network: 'Instagram Feed',
+    category: 'RELACIONAL',
+    posts: 4,
+    reach: 185148,
+    views: 301300,
+    interactions: 1051,
+    engagementRate: 0.57,
+    clicks: 0
+  },
+  {
+    month: 'agosto',
+    network: 'Instagram Feed',
+    category: 'INFLUENCIADOR',
+    posts: 7,
+    reach: 1196162,
+    views: 1690025,
+    interactions: 86780,
+    engagementRate: 7.25,
+    clicks: 0
+  },
+  {
+    month: 'agosto',
+    network: 'Instagram Feed',
+    category: 'PATROCÍNIO',
+    posts: 6,
+    reach: 382702,
+    views: 653642,
+    interactions: 3762,
+    engagementRate: 0.98,
+    clicks: 0
+  },
+  {
+    month: 'agosto',
+    network: 'Instagram Stories',
+    category: 'INFLUENCIADOR',
+    posts: 6,
+    reach: 417030,
+    views: 510014,
+    interactions: 25701,
+    engagementRate: 6.16,
+    clicks: 18809
+  },
+  {
+    month: 'agosto',
+    network: 'Instagram Stories',
+    category: 'INSTITUCIONAL',
+    posts: 13,
+    reach: 853648,
+    views: 1005281,
+    interactions: 28062,
+    engagementRate: 3.29,
+    clicks: 19183
+  },
+  {
+    month: 'agosto',
+    network: 'Instagram Stories',
+    category: 'OFERTAS',
+    posts: 17,
+    reach: 1134108,
+    views: 1366629,
+    interactions: 63556,
+    engagementRate: 5.6,
+    clicks: 50798
+  },
+  {
+    month: 'agosto',
+    network: 'Instagram Stories',
+    category: 'FACILIDADES',
+    posts: 12,
+    reach: 764122,
+    views: 917769,
+    interactions: 33341,
+    engagementRate: 4.36,
+    clicks: 20864
+  },
+  {
+    month: 'agosto',
+    network: 'Instagram Stories',
+    category: 'PATROCÍNIO',
+    posts: 1,
+    reach: 47606,
+    views: 57090,
+    interactions: 3334,
+    engagementRate: 7,
+    clicks: 2406
+  },
 ];
